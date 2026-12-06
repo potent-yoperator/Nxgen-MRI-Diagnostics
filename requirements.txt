@@ -1,5 +1,8 @@
 # Nxgen-MRI-Diagnositics: dependencies for notebooks and Gradio UI.
 
+# Install project in editable mode
+-e .
+
 # Numerical computing and image processing
 numpy
 pandas
