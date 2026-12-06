@@ -1,3 +1,14 @@
+---
+title: Nxgen Diagnostics
+emoji: 🧠
+colorFrom: blue
+colorTo: indigo
+sdk: gradio
+python_version: "3.12"
+app_file: app.py
+pinned: false
+---
+
 [README.md](https://github.com/user-attachments/files/35653020/README.md)
 # Analyzing Brain Tumor MRI Scans with DINO and SA-TransUNet Pipeline
 
