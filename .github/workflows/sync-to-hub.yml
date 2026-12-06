@@ -1,0 +1,22 @@
+# To help sync to my HuggingFace Space, ChatGPT
+# was used to assist in writing this script
+
+name: Sync to Hugging Face Hub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: huggingface/hub-sync@v0.3.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: yoperator/Nxgen-Diagnostics
+          hf_token: ${{ secrets.HF_TOKEN }}
