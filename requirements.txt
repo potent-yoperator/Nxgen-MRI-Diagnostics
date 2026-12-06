@@ -1,5 +1,4 @@
 # Nxgen-MRI-Diagnositics: dependencies for notebooks and Gradio UI.
-.
 
 # Numerical computing and image processing
 numpy
