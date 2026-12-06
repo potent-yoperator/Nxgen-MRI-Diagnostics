@@ -8,10 +8,9 @@ See original file at root/P1. ChatGPT Atra helped convert the .ipynb into a read
 
 Run from the GitHub repository after installing requirements.txt.
 Use git pull in the terminal if a newer version of the repo is available.
-Set GEMINI_API_KEY in the environment to enable the optional LLM chat.
+Enter a Gemini API key in the interface to enable the optional LLM chat.
 """
 
-import os
 import subprocess
 from pathlib import Path
 
@@ -95,14 +94,8 @@ def initialize_pipeline():
         source_dir=source_dir
     )
 
-    # The LLM is optional. Use an environment variable or a hosting secret.
-    api_key = os.getenv("GEMINI_API_KEY")
+    # The LLM is optional and initialized per request.
     llm = None
-
-    if api_key:
-        from pipeline.llm import GeminiLLM
-
-        llm = GeminiLLM(api_key=api_key)
 
     pipeline = MRIPipeline(
         classifier=classifier,
@@ -133,7 +126,7 @@ def initialize_pipeline():
 # PROCESSING FUNCTION
 #########################################
 
-def process_uploaded_image(image, pipeline, max_tokens=256):
+def process_uploaded_image(image, api_key, pipeline, max_tokens=256):
 
     if image is None:
         return "", "", "Please upload an image.", None, None, None
@@ -141,7 +134,7 @@ def process_uploaded_image(image, pipeline, max_tokens=256):
     # Run MRI pipeline
     result = pipeline.predict(
         image,
-        generate_text=pipeline.llm is not None,
+        generate_text=False,
         max_tokens=max_tokens
     )
 
@@ -187,6 +180,26 @@ def process_uploaded_image(image, pipeline, max_tokens=256):
     # LLM interpretation
     interpretation = result["interpretation"]
 
+    if api_key and api_key.strip():
+        try:
+            from pipeline.llm import GeminiLLM
+
+            llm = GeminiLLM(api_key=api_key.strip())
+            prompt = (
+                "Summarize these experimental MRI model outputs. "
+                "Warn the user that these outputs are not a diagnosis "
+                "and should not be considered reliable clinical findings. "
+                "Suggest alternative and reliable sources of information. "
+                "Interpret the classification results and segmentation mask properties. "
+                f"Classification: {classification}. "
+                f"Geometry: {geometry}. "
+                f"Do not exceed {max_tokens} tokens in your response. "
+                "Ensure that all sentences are grammatically complete."
+            )
+            interpretation = llm.generate(prompt, max_tokens=max_tokens)
+        except Exception:
+            metrics += "\n\nAI interpretation unavailable. Check your Gemini API key or service availability."
+
     if interpretation:
         metrics += "\n\nAI Interpretation:\n" + interpretation
 
@@ -205,13 +218,13 @@ def process_uploaded_image(image, pipeline, max_tokens=256):
 # CHAT FUNCTION
 #########################################
 
-def chat(message, history, analysis_state, pipeline, max_tokens=256):
+def chat(message, history, analysis_state, api_key, pipeline, max_tokens=256):
 
     if analysis_state is None:
         return "Please upload and analyze an MRI image first."
 
-    if pipeline.llm is None:
-        return "LLM has not been initialized."
+    if not api_key or not api_key.strip():
+        return "Please enter your Gemini API key."
 
     # Use the current analysis only, not findings from previously uploaded images.
     prompt = (
@@ -226,10 +239,16 @@ def chat(message, history, analysis_state, pipeline, max_tokens=256):
         "Ensure that all sentences are grammatically complete."
     )
 
-    return pipeline.llm.generate(
-        prompt,
-        max_tokens=max_tokens
-    )
+    try:
+        from pipeline.llm import GeminiLLM
+
+        llm = GeminiLLM(api_key=api_key.strip())
+        return llm.generate(
+            prompt,
+            max_tokens=max_tokens
+        )
+    except Exception:
+        return "AI response unavailable. Check your Gemini API key or service availability."
 
 
 #########################################
@@ -264,8 +283,9 @@ def create_interface(pipeline, max_tokens=256):
         are not a diagnosis nor reliable clinical findings.
 
         Do not upload identifiable patient data.
-        If you enabled the provided LLM through its API,
-        questions and prompts are sent to their providers.
+        If you enter an optional Gemini API key, the key is sent to
+        the application server and analysis text and questions are sent
+        to Gemini. Do not enter sensitive information.
         """)
 
         with gr.Row():
@@ -275,6 +295,12 @@ def create_interface(pipeline, max_tokens=256):
                     type="pil",
                     label="Upload MRI Image",
                     height=300
+                )
+
+                api_key_input = gr.Textbox(
+                    label="Gemini API Key (optional)",
+                    type="password",
+                    placeholder="Enter your Gemini API key"
                 )
 
                 process_btn = gr.Button(
@@ -350,7 +376,7 @@ def create_interface(pipeline, max_tokens=256):
                 pipeline=pipeline,
                 max_tokens=max_tokens
             ),
-            inputs=[input_image],
+            inputs=[input_image, api_key_input],
             outputs=[
                 classification_output,
                 scores_output,
@@ -387,7 +413,7 @@ def create_interface(pipeline, max_tokens=256):
                 pipeline=pipeline,
                 max_tokens=max_tokens
             ),
-            additional_inputs=[analysis_state],
+            additional_inputs=[analysis_state, api_key_input],
             chatbot=gr.Chatbot(height=450),
             textbox=gr.Textbox(
                 placeholder="Ask a question about the MRI analysis..."
