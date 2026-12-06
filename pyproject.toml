@@ -1,0 +1,18 @@
+# ==========================================
+# SOURCE ATTRIBUTION
+# ==========================================
+# This code was made using ChatGPT since it 
+# suggested it for efficient setup
+# ==========================================
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nxgen-mri-diagnostics"
+version = "0.1.0"
+description = "MRI classification and segmentation pipeline"
+
+[tool.setuptools.packages.find]
+include = ["pipeline", "pipeline.*"]
