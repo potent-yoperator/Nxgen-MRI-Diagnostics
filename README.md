@@ -38,6 +38,38 @@ This project uses a vision transformer from the DINO family to extract features 
 
 
 
+## Running the Application in Google Colab
+
+The application can be executed directly in Google Colab without configuring a local Python environment.
+
+1. Open a new notebook. 
+2. We recommend a GPU runtime.
+3. Copy and execute the following code:
+
+```python
+!git clone https://github.com/potent-yoperator/Nxgen-MRI-Diagnostics.git
+
+%cd /content/Nxgen-MRI-Diagnostics
+
+%pip install -q -r requirements.txt
+
+%env GRADIO_SHARE=True
+
+!python app.py
+```
+
+The application automatically downloads the model checkpoints,
+initializes the class objects of the pipeline, and launches Gradio GUI.
+
+The output will have Gradio URL to access the app through your browser.
+
+**Optional** You can provide a Gemini API key directly from the interface. 
+This serves the dual role of having the LLM analyze the results and acting as 
+a chatbot for further questions.
+
+**Note:** The app can only be used so long as Colab
+runtime is active. It is intended for research and educational
+purposes, not clinical diagnosis.
 
 
 ##### **Google Drive** 
