@@ -1,0 +1,44 @@
+# Nxgen-MRI-Diagnositics: dependencies for notebooks and Gradio UI.
+
+# Numerical computing and image processing
+numpy
+pandas
+scipy
+Pillow
+opencv-python-headless
+scikit-image
+
+# Machine learning and model loading
+scikit-learn
+joblib
+torch
+torchvision
+torchmetrics
+tensorflow
+transformers
+accelerate
+huggingface-hub
+
+# Data and checkpoint downloads
+kagglehub
+gdown
+
+# Visualization and notebooks
+matplotlib
+seaborn
+tqdm
+ipython
+ipywidgets
+
+# LLM provider (version constraint from P1/LLM_Setup.ipynb)
+google-genai>=2.12.1,<3
+
+# New dependencies for the integrated application
+# PDF generation and local secret loading are proposed, not existing imports.
+gradio
+reportlab
+python-dotenv
+
+# Colab-only imports (google.colab) are provided by Colab itself.
+# helpers.py, SA-TransUNet source code, datasets, and trained checkpoints
+# must be supplied separately; they are not installed by this manifest.
