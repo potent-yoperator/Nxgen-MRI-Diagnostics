@@ -435,4 +435,4 @@ if __name__ == "__main__":
         max_tokens=256
     )
 
-    demo.launch()
+    demo.launch(share=True)
