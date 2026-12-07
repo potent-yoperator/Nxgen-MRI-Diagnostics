@@ -26,7 +26,7 @@ EfficientNetB3 with an MLP head and DINO with an MLP head were evaluated as alte
 
 ![Brain tumor MRI pipeline](pipeline_diagram.png)
 
-The diagram documents the project design, including alternative models and proposed development steps. Its progress annotations reflect the time it was created.
+The diagram documents the project design, including alternative models that were tested and proposed development steps. 
 
 ## Repository structure
 
@@ -37,13 +37,13 @@ Nxgen-MRI-Diagnostics/
 ├── pyproject.toml         # Package configuration
 ├── pipeline/              # Integrated model and analysis modules
 ├── P1/                    # Data parsing, model experiments and application notebooks
-├── P2/                    # Project component 2
-├── P3/                    # Project component 3
+├── P2/                    # Data augmentation functions
+├── P3/                    # Geometric property and uncertainty scores
 ├── pipeline_diagram.png   # Workflow diagram
-└── README.md              # Project documentation
+└── README.md              # Documentation
 ```
 
-Run the application from the repository root, where `app.py` and `requirements.txt` are located. See [P1/README.md](P1/README.md) for details on the P1 notebooks.
+Run the application from the repository root, where `app.py` and `requirements.txt` are located. See [P1/README.md](P1/README.md) for details on the pipeline methods used.
 
 ## Run in Google Colab
 
@@ -89,11 +89,9 @@ python app.py
 
 ## Using the application
 
-The application automatically downloads missing model checkpoints and segmentation source code, initializes the pipeline, and launches Gradio. Open the URL displayed in the output. The initial setup may take several minutes.
+The application automatically downloads missing model checkpoints and segmentation source code, initializes the pipeline, and launches Gradio. Open the URL displayed in the output. The initial setup may take several minutes when using CMD approach. 
 
-Upload a conventional 2D MRI image (such as PNG or JPEG) to run the analysis. Optionally, enter a Gemini API key in the interface to enable LLM interpretation and chat. No API key is needed for classification or segmentation.
-
-For local-only access on Windows, set `GRADIO_SHARE=False` instead. A shared Gradio URL may be publicly accessible.
+Upload or paste from clipboard a conventional 2D MRI image (such as PNG or JPEG) to run the analysis. Optionally, enter a Gemini API key in the interface to enable LLM interpretation and chat. No API key is needed for classification or segmentation.
 
 ## Data and checkpoints
 
@@ -102,11 +100,11 @@ For local-only access on Windows, set `GRADIO_SHARE=False` instead. A shared Gra
 - [Classification checkpoints](https://drive.google.com/drive/folders/1vxG12WEvN5XWMv2DicLiKHmJWvKo-ZTi)
 - [SA-TransUNet checkpoint](https://drive.google.com/drive/folders/1eUHbgVAuqDQPBty_Rz8PPsF9EIr_IwAe)
 
-The standalone application retrieves its required checkpoints automatically. Access to additional research files may depend on their individual sharing permissions.
+The application retrieves its required checkpoints automatically. Access to some research files not necessary for the implemenation may depend on their individual sharing permissions.
 
 ## References
 
 1. [DINO classification reference](https://doi.org/10.3390/electronics15050952)
 2. [SA-TransUNet implementation](https://github.com/mohassan5286/Brain-Tumor-Segmentation-BRISC-2025)
 
-**Disclaimer:** This project is for research and education only, not clinical diagnosis. Do not upload identifiable patient data. If Gemini is enabled, analysis text and questions are sent to the external API.
+**Disclaimer:** This project is for research and education only, not clinical diagnosis. Do not upload identifiable patient data since the GEMINI LLM sends prompts through its API.
