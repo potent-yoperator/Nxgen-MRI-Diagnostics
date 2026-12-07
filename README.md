@@ -57,7 +57,7 @@ Run the application from the repository root, where `app.py` and `requirements.t
 
 %cd /content/Nxgen-MRI-Diagnostics
 
-%pip install -q -r requirements.txt
+%pip install -qqq -r requirements.txt
 
 %env GRADIO_SHARE=True
 
