@@ -1,3 +1,5 @@
+**Caution** These notebooks were intended to be run in a Google Colab environment 
+
 P1: Brain Tumor MRI Analysis
 
 BRISC_MRI_data_parsing.ipynb
