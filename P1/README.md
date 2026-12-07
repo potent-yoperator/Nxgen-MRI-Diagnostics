@@ -1,3 +1,7 @@
+**Source Attribution** Comments indicate papers, websites, and AI use attributions. 
+Additionally, all the files have a safeguard for ensuring appropriate file importing 
+which was AI generated. 
+
 **Caution** These notebooks were intended to be run in a Google Colab environment 
 
 P1: Brain Tumor MRI Analysis
