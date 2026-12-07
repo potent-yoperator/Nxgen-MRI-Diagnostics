@@ -1,33 +1,49 @@
-# An Integrated, Uncertainty-Aware Brain Tumor Analysis Pipeline Using DINO and SA-TransUNet
+P1: Brain Tumor MRI Analysis
 
-##### **Background**
+BRISC_MRI_data_parsing.ipynb
+- Purpose: Downloads and parses the BRISC 2025 dataset, saves classification and segmentation CSV files, and visualizes the data.
+- **count_patterns**: Counts files matching specified patterns.
+- **first_file**: Finds the first file matching a specified extension.
 
-According to the Godfather of AI, Geoffrey Hinton, hundreds of thousands of patients die from a medical misdiagnosis each year. While these numbers may seem staggering, advanced optimization techniques offer hope for addressing this. Neural network models have already proven less error-prone than humans in some diagnostic contexts when working with multiple agents, so developing technologies that build on this could eventually reduce the need for more medical physicians. As an educational exercise, we aim to develop a pipeline that determines whether a patient has a brain tumor from T1 MRI scans, identifies the tumor type, and generates corresponding segmentation masks.
+EfficientNetB3_MLP_Binary.ipynb
+- Purpose: Trains and evaluates an EfficientNetB3 and MLP model for binary tumor classification.
+- **walk_dir**: Prints the dataset directory structure.
+- **download_shared_folder**: Downloads shared Google Drive files.
+- **find_shared_files**: Locates required files in a directory.
+- **resolve_shared_files**: Locates or downloads required files and checkpoints.
 
-##### 
+DINO_SVM_4classifier.ipynb
+- Purpose: Extracts DINO embeddings and trains and evaluates an SVM for four-class tumor classification.
+- **download_shared_folder**: Downloads shared Google Drive files.
+- **find_shared_files**: Locates required files in a directory.
+- **resolve_shared_files**: Locates or downloads required files and checkpoints.
+- **rebase_image_path**: Updates image paths to the current dataset location.
+- **DINO_feature_extraction**: Extracts the penultimate layer CLS embedding.
 
-##### **Overview**
+DINO_MLP_4classifier.ipynb
+- Purpose: Trains and evaluates an MLP for four-class tumor classification using DINO embeddings.
+- **download_shared_folder**: Downloads shared Google Drive files.
+- **find_shared_files**: Locates required files in a directory.
+- **resolve_shared_files**: Locates or downloads required files and checkpoints.
+- **rebase_image_path**: Updates image paths to the current dataset location.
 
-This project uses a vision transformer from the DINO family to extract features from the BRISC MRI dataset's images to classify them into 4 classes: (G) glioma, (M) meningioma, (P) pituitary tumor, or (N) no tumor, as done in \[1\]. Using an SVM head yields better results than the MLP. For tumor-positive examples, we borrowed an SA-TransUNet model \[2\] to create segmentation masks. A final hardcoded Python script generates a report for each output showing the original MRI scans, the predicted tumor type, its corresponding mask, and suggested websites containing information about the tumor type, possible treatments, relevant information, and next steps.
+SA-TransUNet_segmentation.ipynb
+- Purpose: Loads and evaluates the pretrained SA-TransUNet model for tumor segmentation.
+- No custom functions.
 
-##### **Results&nbsp;**
+LLM_Setup.ipynb
+- Purpose: Tests Gemini API and local Qwen models for text generation.
+- **gemini_generate**: Generates a Gemini response.
+- **gemini_generate_stream**: Streams a Gemini response.
+- **generate_response**: Generates a Qwen response.
 
-DINO extraction followed by SVM classification is by far the most effective method, with near perfect classficiations and little to no training time required. MLP heads perform decently well with either the EfficientNet-MLP and DINO-MLP model configurations.&nbsp;
+app.ipynb
+- Purpose: Integrates tumor classification, segmentation, and reporting in a Gradio interface.
+- **process_uploaded_image**: Processes an uploaded MRI image.
+- **chat**: Answers questions about the MRI analysis.
+- **create_interface**: Builds the Gradio interface.
 
-##### **NEW Diagram Workflow**
-
-Data preprocessing  \-\> NEURAL COMP1  \-\> NEURAL COMP2 \-\> Generate Diagnostic Report
-
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4-classifier             Segmentation
-
-##### **Google Drive**
-
-**NOTE:** When programming the .ipynb files, I hardcoded the paths, so they might need to be changed since I moved them to a single folder to share.
-
-[https\://drive.google.com/drive/folders/10KGwKTI1Dsz\\\_qcMMu-1BI5BsthOh6k35?usp=sharing](https://drive.google.com/drive/folders/10KGwKTI1Dsz\\_qcMMu-1BI5BsthOh6k35?usp=sharing)
-
-##### **References**
-
-\[1\] [https\://doi.org/10.3390/electronics15050952](https://doi.org/10.3390/electronics15050952)
-
-\[2\] [GitHub \- mohassan5286/Brain-Tumor-Segmentation-BRISC-2025 · GitHub](https://github.com/mohassan5286/Brain-Tumor-Segmentation-BRISC-2025)&nbsp;
+helpers.py
+- Purpose: Provides shared dataset utilities.
+- **walk_dir**: Prints the directory structure.
+- **load_parsed_datasets**: Loads classification or segmentation CSV files from a specified directory.
