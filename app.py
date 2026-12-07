@@ -205,6 +205,15 @@ Upload a 2D MRI image for experimental analysis: glioma, meningioma, pituitary t
 
 **Disclaimer:** Research and education only. Not a diagnosis or reliable clinical findings. Do not upload identifiable patient data. If a Gemini key is supplied, the key reaches the application server and only analysis facts and questions are sent to Gemini. Do not enter sensitive information.''')
         gr.Markdown(f"**Active SVM checkpoint:** `{getattr(pipeline, 'checkpoint_name', 'custom')}`. P3 probability argmax is used when supported; otherwise the original SVM prediction is used.")
+        gr.Markdown('### 📋 Try Example Images')
+        with gr.Row():
+            example_view = gr.Image(type='pil', format='png', label='Random BRISC test image', height=250, interactive=False)
+            with gr.Column():
+                random_btn = gr.Button('Get random example')
+                copy_btn = gr.Button('Copy example image to clipboard')
+                example_label = gr.Textbox(label='Actual dataset label', interactive=False)
+                example_status = gr.Textbox(label='Example status', interactive=False)
+        example_data = gr.Textbox(visible=False)
         with gr.Row():
             with gr.Column():
                 input_image = gr.Image(type='pil', format='png', label='Upload MRI Image', height=300, sources=['upload', 'clipboard'])
@@ -240,15 +249,6 @@ Upload a 2D MRI image for experimental analysis: glioma, meningioma, pituitary t
                 vit_view = gr.Image(format='png', label='ViT preprocessed RGB view', height=220, interactive=False)
                 seg_view = gr.Image(format='png', label='SA-TransUNet preprocessed grayscale view', height=220, interactive=False)
             intermediate_info = gr.Markdown()
-        gr.Markdown('### 📋 Try Example Images')
-        with gr.Row():
-            example_view = gr.Image(type='pil', format='png', label='Random BRISC test image', height=250, interactive=False)
-            with gr.Column():
-                random_btn = gr.Button('Get random example')
-                copy_btn = gr.Button('Copy example image to clipboard')
-                example_label = gr.Textbox(label='Actual dataset label', interactive=False)
-                example_status = gr.Textbox(label='Example status', interactive=False)
-        example_data = gr.Textbox(visible=False)
         original_state = gr.State(None)
         analysis_state = gr.State(None)
         gr.Markdown('### Interactive AI Assistant')
@@ -323,4 +323,4 @@ Upload a 2D MRI image for experimental analysis: glioma, meningioma, pituitary t
 if __name__ == '__main__':
     pipeline = initialize_pipeline()
     demo = create_interface(pipeline, max_tokens=256)
-    demo.launch(share=os.environ.get('GRADIO_SHARE', 'True').lower() == 'true')
+    demo.launch(share=os.environ.get('GRADIO_SHARE', 'True').lower() == 'true', quiet=True)
