@@ -44,7 +44,7 @@ def initialize_pipeline():
     else:
         if not any(find_file(p).is_file() for p in (rotation_probability_path, probability_path, baseline_path, rotation_path, features_path)) and not rotation_notebook_path.is_file():
             gdown.download_folder('https://drive.google.com/drive/folders/1vxG12WEvN5XWMv2DicLiKHmJWvKo-ZTi?usp=sharing',
-                                  output=str(output_dir), quiet=False)
+                                  output=str(output_dir), quiet=True)
         # Prefer the actual P3 probability model. If its original training features
         # are available, reproduce it once, not on every request. P2 is selectable
         # via NXGEN_SVM_PATH; never combine two classifiers' predictions.
@@ -73,7 +73,7 @@ def initialize_pipeline():
     if not checkpoint_path.is_file():
         checkpoint_dir.mkdir(parents=True, exist_ok=True)
         gdown.download_folder('https://drive.google.com/drive/folders/1eUHbgVAuqDQPBty_Rz8PPsF9EIr_IwAe',
-                              output=str(checkpoint_dir), quiet=False)
+                              output=str(checkpoint_dir), quiet=True)
         if not checkpoint_path.is_file():
             matches = sorted(checkpoint_dir.rglob('best_model.pth'))
             if len(matches) == 1:
