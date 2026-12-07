@@ -93,6 +93,57 @@ The application automatically downloads missing model checkpoints and segmentati
 
 Upload or paste from clipboard a conventional 2D MRI image (such as PNG or JPEG) to run the analysis. Optionally, enter a Gemini API key in the interface to enable LLM interpretation and chat. No API key is needed for classification or segmentation.
 
+## Run experiment notebooks in Google Colab
+
+The following code was made with AI assistance (ChatGPT) to automate running and testing files. It runs the files 
+requested and saves a report. It also saves all the files to the specified directory. 
+
+1. Clone the repository and navigate to its root directory.
+2. Select a GPU runtime (recommended).
+3. Add `GEMINI_API_KEY` to Colab Secrets and enable notebook access.
+
+```python
+%pip install -q nbformat nbclient ipykernel
+
+import os
+from google.colab import userdata
+
+os.environ["GEMINI_API_KEY"] = userdata.get("GEMINI_API_KEY")
+```
+
+Run all experiment notebooks:
+
+```python
+!python test_notebooks.py
+```
+
+Alternatively, run a specific folder e.g. P1
+
+```python
+!python test_notebooks.py --parts P1
+```
+
+### Execution options
+
+- `--parts P1 P2 P3`: Select one or more folders.
+- `--notebooks P3/report_generator.ipynb`: Run specific notebooks.
+- `--full`: Disable quick testing mode for P2.
+- `--timeout 3600`: Maximum execution time per cell in seconds (default: 3600).
+- `--output-dir test_results`: Specify the output directory.
+
+Default output dir is `test_results/`.
+
+Download all executed notebooks:
+
+```python
+import shutil
+from google.colab import files
+
+shutil.make_archive("test_results", "zip", "test_results")
+files.download("test_results.zip")
+```
+**Caveat** Run `uncertainty_vs_iou.ipynb` before `report_generator.ipynb`, since report generation depends on its results. `app.py` and its integrated `pipeline` were excluded from testing since they already have their own automated run method (discussed above). 
+
 ## Data and checkpoints
 
 - [BRISC 2025 dataset](https://www.kaggle.com/datasets/briscdataset/brisc2025)
