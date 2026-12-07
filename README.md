@@ -9,41 +9,46 @@ app_file: app.py
 pinned: false
 ---
 
-[README.md](https://github.com/user-attachments/files/35653020/README.md)
-# Analyzing Brain Tumor MRI Scans with DINO and SA-TransUNet Pipeline
+# Nxgen Diagnostics: Brain Tumor MRI Analysis
 
+An educational research project for brain tumor classification and segmentation using T1-weighted MRI images from the BRISC 2025 dataset.
 
+## Overview
 
-##### **Background**
+- **Classification:** A frozen DINO vision transformer extracts image features, and a trained SVM classifies them as glioma, meningioma, pituitary tumor, or no tumor.
+- **Segmentation:** A pretrained SA-TransUNet generates tumor masks for tumor-positive predictions.
+- **Analysis:** The Gradio interface displays the predicted class, SVM decision scores (not probabilities), segmentation masks, overlays, and geometric properties.
+- **Optional LLM:** Gemini provides an interpretation of experimental outputs and answers follow-up questions.
 
-&#x20;
+EfficientNetB3 with an MLP head and DINO with an MLP head were evaluated as alternative classifiers but are not used in the deployed pipeline.
 
-According to Jefferey Hinton, hundreds of thousands of patients are misdiagnosed each year. While these numbers might seems staggering, some neural network models have already proven to be less error prone at humans in some diagnostic contexts when working with multiple agents, so developing technologies that further this end will eventually solve the need for more medical physicians. As an educational exercise, We aim to develop a pipeline that decides whether a patient has a brain tumor from T1 MRI scans, the type of brain tumor, and its corresponding segmentation masks. 
+## Pipeline workflow
 
-##### 
+![Brain tumor MRI pipeline](pipeline_diagram.png)
 
-##### **Overview**
+The diagram documents the project design, including alternative models and proposed development steps. Its progress annotations reflect the time it was created.
 
+## Repository structure
 
+```text
+Nxgen-MRI-Diagnostics/
+├── app.py                 # Gradio application entry point
+├── requirements.txt       # Python dependencies
+├── pyproject.toml         # Package configuration
+├── pipeline/              # Integrated model and analysis modules
+├── P1/                    # Data parsing, model experiments and application notebooks
+├── P2/                    # Project component 2
+├── P3/                    # Project component 3
+├── pipeline_diagram.png   # Workflow diagram
+└── README.md              # Project documentation
+```
 
-This project uses a vision transformer from the DINO family to extract features from the BRISC MRI dataset's images to classify them according to 4 classes (: (G) glioma, (M) meningioma, (P) pituitary tumor, or (N) no tumor) as done in \[1]. Using an SVM head leads to better results than the MLP. For tumor positive examples, we borrowed an SA-TransUNet model \[2] to create segmentation masks. A final hardcoded python script generates a report for each output showing the original MRI scans, the predicted tumor type, its corresponding mask, and suggested websites containing information about the tumor type, possible treatments, relevant information, and next steps.
+Run the application from the repository root, where `app.py` and `requirements.txt` are located. See [P1/README.md](P1/README.md) for details on the P1 notebooks.
 
+## Run in Google Colab
 
-
-##### **NEW Diagram Workflow**
-
-
-
-![MRI Pipeline Diagram](pipeline_diagram.png)
-
-
-
-## Running the Application in Google Colab
-
-The application can be executed directly in Google Colab without configuring a local Python environment.
-
-1. Open a new notebook. 
-2. We recommend a GPU runtime.
+1. Open a new Colab notebook.
+2. Select a GPU runtime (recommended).
 3. Copy and execute the following code:
 
 ```python
@@ -58,39 +63,50 @@ The application can be executed directly in Google Colab without configuring a l
 !python app.py
 ```
 
-The application automatically downloads the model checkpoints,
-initializes the class objects of the pipeline, and launches Gradio GUI.
+The application remains available while the Colab runtime is active.
 
-The output will have Gradio URL to access the app through your browser.
+## Run on Windows (CMD)
 
-**Optional** You can provide a Gemini API key directly from the interface. 
-This serves the dual role of having the LLM analyze the results and acting as 
-a chatbot for further questions.
+Prerequisites: Git and Python 3.12.
 
-**Note:** The app can only be used so long as Colab
-runtime is active. It is intended for research and educational
-purposes, not clinical diagnosis.
+Open Command Prompt (CMD) and run:
 
+```cmd
+git clone https://github.com/potent-yoperator/Nxgen-MRI-Diagnostics.git
 
-##### **Google Drive** 
+cd Nxgen-MRI-Diagnostics
 
+py -3.12 -m venv .venv
 
+.venv\Scripts\activate.bat
 
-**NOTEs:** 
-Access provided only to UW-Madison Google Workspace members through link. 
+python -m pip install -r requirements.txt
 
-Some of the .ipynb file paths were hardcoded, so they might need to be revised
+set GRADIO_SHARE=True
 
+python app.py
+```
 
-https://drive.google.com/drive/folders/10KGwKTI1Dsz_qcMMu-1BI5BsthOh6k35?usp=sharing
+## Using the application
 
+The application automatically downloads missing model checkpoints and segmentation source code, initializes the pipeline, and launches Gradio. Open the URL displayed in the output. The initial setup may take several minutes.
 
+Upload a conventional 2D MRI image (such as PNG or JPEG) to run the analysis. Optionally, enter a Gemini API key in the interface to enable LLM interpretation and chat. No API key is needed for classification or segmentation.
 
-##### **References** 
+For local-only access on Windows, set `GRADIO_SHARE=False` instead. A shared Gradio URL may be publicly accessible.
 
+## Data and checkpoints
 
+- [BRISC 2025 dataset](https://www.kaggle.com/datasets/briscdataset/brisc2025)
+- [Project data and research files](https://drive.google.com/drive/folders/10KGwKTI1Dsz_qcMMu-1BI5BsthOh6k35)
+- [Classification checkpoints](https://drive.google.com/drive/folders/1vxG12WEvN5XWMv2DicLiKHmJWvKo-ZTi)
+- [SA-TransUNet checkpoint](https://drive.google.com/drive/folders/1eUHbgVAuqDQPBty_Rz8PPsF9EIr_IwAe)
 
-\[1] https://doi.org/10.3390/electronics15050952
+The standalone application retrieves its required checkpoints automatically. Access to additional research files may depend on their individual sharing permissions.
 
-\[2] https://github.com/mohassan5286/Brain-Tumor-Segmentation-BRISC-2025
+## References
 
+1. [DINO classification reference](https://doi.org/10.3390/electronics15050952)
+2. [SA-TransUNet implementation](https://github.com/mohassan5286/Brain-Tumor-Segmentation-BRISC-2025)
+
+**Disclaimer:** This project is for research and education only, not clinical diagnosis. Do not upload identifiable patient data. If Gemini is enabled, analysis text and questions are sent to the external API.
