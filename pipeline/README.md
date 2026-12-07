@@ -1,21 +1,18 @@
-# Nxgen MRI Diagnostics 
+# Nxgen MRI Diagnostics
 
-# 
-
-pipeline modules
-
+# pipeline modules
 
 Import the package, not individual scripts via a working-directory change.
 
 ```python
 from pipeline.dino import DINOFeatureExtractor
-from pipeline.dino\_svm import DINOSVMClassifier
+from pipeline.dino_svm import DINOSVMClassifier
 from pipeline.segmentation import SATransUNet
 from pipeline.pipeline import MRIPipeline
 
 extractor = DINOFeatureExtractor()
-classifier = DINOSVMClassifier("/path/to/dino\_svm\_final.pkl", extractor)
-segmenter = SATransUNet("/path/to/best\_model.pth", "/path/to/Brain-Tumor-Segmentation-BRISC-2025")
+classifier = DINOSVMClassifier("/path/to/dino_svm_final.pkl", extractor)
+segmenter = SATransUNet("/path/to/best_model.pth", "/path/to/Brain-Tumor-Segmentation-BRISC-2025")
 pipeline = MRIPipeline(classifier, segmenter)
 result = pipeline.predict("/path/to/mri.jpg")
 ```
@@ -32,56 +29,49 @@ The original Google GenAI constraint is retained; availability not tested.
 
 These files are equivalent to their .ipynb counterparts. They were modularized as .py modules for ease of pipeline integration. ChatGPT Astra was used to facilitate this conversion.
 
-
-
-* BRISC\_MRI\_data\_parsing.ipynb -> data\_parsing.py (dataset tables, CSV, named helpers)
-* DINO\_SVM\_4classifier.ipynb -> dino.py + dino\_svm.py (features, head, inference, CV and final fit)
-* DINO\_MLP\_4classifier.ipynb -> dino\_mlp.py (head, original callbacks/training, inference)
-* EfficientNetB3\_MLP\_Binary.ipynb -> efficientnet.py (architecture, binary split, generators, inference)
-* SA-TransUNet\_segmentation.ipynb -> segmentation.py (checkpoint, evaluation, inference)
-* LLM\_Setup..ipynb -> llm.py (Gemini standard/streaming, Qwen generation and decoding)
+* BRISC_MRI_data_parsing.ipynb -> data_parsing.py (dataset tables, CSV, named helpers)
+* DINO_SVM_4classifier.ipynb -> dino.py + dino_svm.py (features, head, inference, CV and final fit)
+* DINO_MLP_4classifier.ipynb -> dino_mlp.py (head, original callbacks/training, inference)
+* EfficientNetB3_MLP_Binary.ipynb -> efficientnet.py (architecture, binary split, generators, inference)
+* SA-TransUNet_segmentation.ipynb -> segmentation.py (checkpoint, evaluation, inference)
+* LLM_Setup..ipynb -> llm.py (Gemini standard/streaming, Qwen generation and decoding)
 * both P2 notebooks -> augmentation.py (10/20-degree and gamma features, fold comparison)
-* geometric\_properties.ipynb -> geometric\_properties.py (all six functions)
+* geometric_properties.ipynb -> geometric_properties.py (all six functions)
+* uncertainty_vs_iou.ipynb -> uncertainty.py (class probabilities, uncertainty margin, probability-enabled SVM training, IoU)
+* report_generator.ipynb -> report_generator.py (fact extraction, Gemini reports, trusted links, HTML and Markdown generation)
+* P2 rotation, gamma and translation notebooks -> image_transforms.py (single-image transformations and preprocessing visualization)
+* DINO_SVM_4classifier.ipynb random prediction example -> examples.py (random test image selection and ground truth labels)
 
 ## Integration changes
 
+Implementations are now in class structures to facilitate integration. Global variables are now instance attributes, paths are now inputs, and removed .ipynb specific commands e.g. magic commands %%capture. Figures and visuals removed; text stripped to the bare minimum
 
+- **DINO**: abstracted duplicate extraction into dino.py and explicitly froze model parameters.
 
-&#x20;Implementations are now in class structures to facilitate integration. Global variables are now instance attributes,  paths are now inputs, and removed .ipynb specific commands e.g. magic commands %%capture. Figures and visuals removed; text stripped to the bare minimum
+- **SVM/MLP:** Separated model loading, training, and prediction.
 
+- **EfficientNet:** Added single-image inference and a configurable classification threshold.
 
+- **SA-TransUNet:** Added single-image preprocessing and mask resizing to original image dimensions.
 
-\- **DINO**: abstracted duplicate extraction into dino.py and explicitly froze model parameters.
+- **Geometry:** Added support for in-memory images and masks.
 
-\- **SVM/MLP:** Separated model loading, training, and prediction.
+- **Gemini:** API key is now input, inputs streaming token limits, and returned generated text.
 
-\- **EfficientNet:** Added single-image inference and a configurable classification threshold.
+- **Qwen:** Parameterized model loading and encapsulated response decoding.
 
-\- **SA-TransUNet:** Added single-image preprocessing and mask resizing to original image dimensions.
+- **Augmentation:** Combined rotation and gamma experiments into one class.
 
-\- **Geometry:** Added support for in-memory images and masks.
+- **Data parsing:** Modularized dataset parsing and CSV generation.
 
-\- **Gemini:** API key is now input, inputs streaming token limits, and returned generated text.
+- **Pipeline:** Integrated classification, conditional segmentation, geometry, and optional LLM processing.
 
-\- **Qwen:** Parameterized model loading and encapsulated response decoding.
+- **Dependencies:** Added package initialization and requirements.txt.
 
-\- **Augmentation:** Combined rotation and gamma experiments into one class.
+- **Uncertainty:** Added SVM class probabilities, top-two probability margins, and uncertainty flags with a cutoff of 0.5.
 
-\- **Data parsing:** Modularized dataset parsing and CSV generation.
+- **SVM probabilities:** Added support for probability-enabled checkpoints while retaining original decision scores and compatibility with previous checkpoints.
 
-\- **Pipeline:** Integrated classification, conditional segmentation, geometry, and optional LLM processing.
+- **Conditional segmentation:** Extended segmentation to uncertain no-tumor predictions and standardized mask cleaning across geometry, visualization and reporting.
 
-\- **Dependencies:** Added package initialization and requirements.txt.
-
-
-
-
-
-
-
-
-
-
-
-
-
+- **Report generator:** Modularized it
