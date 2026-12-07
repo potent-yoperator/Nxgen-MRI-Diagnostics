@@ -35,10 +35,11 @@ Nxgen-MRI-Diagnostics/
 ├── app.py                 # Gradio application entry point
 ├── requirements.txt       # Python dependencies
 ├── pyproject.toml         # Package configuration
+├── test_notebooks.py      # Automated notebook execution and testing
 ├── pipeline/              # Integrated model and analysis modules
 ├── P1/                    # Data parsing, model experiments and application notebooks
 ├── P2/                    # Data augmentation functions
-├── P3/                    # Geometric property and uncertainty scores
+├── P3/                    # Geometric properties and uncertainty analysis
 ├── pipeline_diagram.png   # Workflow diagram
 └── README.md              # Documentation
 ```
