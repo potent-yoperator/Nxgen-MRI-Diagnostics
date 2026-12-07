@@ -9,7 +9,7 @@ pandas
 scipy
 Pillow
 opencv-python-headless
-scikit-image
+scikit-image<0.28
 
 # Machine learning and model loading
 scikit-learn
@@ -36,9 +36,8 @@ ipywidgets
 # LLM provider (version constraint from P1/LLM_Setup.ipynb)
 google-genai>=2.12.1,<3
 
-# New dependencies for the integrated application
-# PDF generation and local secret loading are proposed, not existing imports.
-gradio
+# Gradio version used for UI/callback validation (messages-style Chatbot).
+gradio==6.5.1
 reportlab
 python-dotenv
 
