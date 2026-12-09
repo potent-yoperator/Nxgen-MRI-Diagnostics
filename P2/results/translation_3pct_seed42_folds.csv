@@ -1,0 +1,6 @@
+fold,method,accuracy,macro_f1
+1,translation_3pct,0.983,0.9830826910147759
+2,translation_3pct,0.981,0.9811894935425072
+3,translation_3pct,0.982,0.9822258201249052
+4,translation_3pct,0.981,0.9808658024377582
+5,translation_3pct,0.986,0.9860955349458373
